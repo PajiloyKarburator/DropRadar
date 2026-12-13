@@ -1,0 +1,51 @@
+# Параметры DropRadar. Все пути — относительно корня репозитория.
+
+generator:
+  seed: 2026
+  n_clients: 6000          # клиентов нашего банка
+  n_merchants: 120         # магазины, ЖКХ, связь
+  n_employers: 60          # работодатели и СФР
+  start: "2026-09-01"
+  days: 75                 # длина периода
+  drop_share: 0.03         # доля дропов среди клиентов
+  noise: 2.0               # множитель доли «похожих на дропов» честных клиентов
+  # Веса типов схем при генерации
+  patterns:
+    fan_in: 0.25
+    fan_out: 0.15
+    chain: 0.15
+    multilevel: 0.15
+    dormant: 0.15
+    camouflage: 0.15
+
+split:
+  train_fraction: 0.6      # доля периода для обучения (остальное — проверка)
+
+model:
+  active: lgbm             # lgbm | rules
+  lgbm:
+    n_estimators: 200
+    learning_rate: 0.05
+    num_leaves: 15
+    min_child_samples: 20
+    subsample: 0.8
+    subsample_freq: 1
+    colsample_bytree: 0.8
+    reg_lambda: 5.0
+
+risk:
+  yellow: 30               # от этого риска счёт «требует внимания»
+  red: 70                  # от этого — «вероятный дроппер»
+  default_threshold: 50    # порог алерта по умолчанию
+
+graph:
+  heavy_features: auto     # true | false | auto (выключать кластеризацию и Louvain на больших графах)
+  heavy_max_nodes: 200000
+
+paths:
+  demo_dir: data/demo
+  processed_dir: data/processed
+  raw_dir: data/raw
+  models_dir: models
+  reports_dir: reports
+  static_dir: frontend/dist

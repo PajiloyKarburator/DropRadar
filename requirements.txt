@@ -1,0 +1,10 @@
+numpy>=1.26
+pandas>=2.1
+pyarrow>=14
+networkx>=3.2
+scikit-learn>=1.4
+lightgbm>=4.3
+pyyaml>=6
+fastapi>=0.110
+uvicorn>=0.29
+igraph>=0.11
